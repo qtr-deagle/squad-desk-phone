@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    Squad Desk landing page: https://qtr-deagle.github.io/squad-desk-phone/
+    Plain HTML + CSS + a little JS (site.js), no build step.
+    Published together with the phone remote (/remote/) by: npm run web:publish
+    Worth reading: site.js. It picks the right main button (PC vs phone)
+    and asks GitHub for the newest installer's version and size.
+  -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="description" content="Chat with your barkada and fix each other's PCs. Free for Windows, with a phone remote." />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com"
+    />
+    <link rel="icon" href="./remote/icon.svg" />
+    <link rel="stylesheet" href="./site.css" />
+    <title>Squad Desk: chat and fix each other's PCs</title>
+  </head>
+  <body>
+    <header class="top rise">
+      <a class="brand" href="./"><span class="logo">SD</span>Squad Desk</a>
+      <a class="top-link" href="./remote/">Phone remote</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <span class="pill rise" style="--d: 40ms"><i class="dot"></i>Free for Windows</span>
+          <h1 class="rise" style="--d: 80ms">Chat with your barkada.<br /><span class="accent">Fix each other's PCs.</span></h1>
+          <p class="lead rise" style="--d: 120ms">
+            Squad chats, voice and video calls, screen share, and a <b>Help me</b> button that lets a friend take
+            control of your PC. Plus a phone remote for your own PC.
+          </p>
+          <div class="actions rise" style="--d: 160ms" id="actions">
+            <a class="btn primary" id="download" href="https://github.com/qtr-deagle/squad-desk-phone/releases/latest">
+              <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Download for Windows
+            </a>
+            <a class="btn" id="remote" href="./remote/">
+              <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></svg>
+              Phone remote
+            </a>
+          </div>
+          <div class="meta rise" style="--d: 200ms" id="meta">Windows 10 / 11 · free, no ads</div>
+          <div class="phone-note rise" style="--d: 200ms" id="phone-note">On your phone? Download the app on your PC first.</div>
+        </div>
+        <div class="shot rise" style="--d: 120ms">
+          <img src="./app.png" alt="Squad Desk: a squad chat with friends online" width="1583" height="980" />
+        </div>
+      </section>
+
+      <section class="tiles">
+        <div class="tile rise" style="--d: 220ms">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg>
+          <div><b>Squad chat</b><span>Groups and DMs</span></div>
+        </div>
+        <div class="tile rise" style="--d: 250ms">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2" /><path d="M15 10.5l6-3.5v10l-6-3.5" /></svg>
+          <div><b>Calls</b><span>Voice and video</span></div>
+        </div>
+        <div class="tile rise" style="--d: 280ms">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6" /></svg>
+          <div><b>Help me</b><span>A friend fixes your PC</span></div>
+        </div>
+        <div class="tile rise" style="--d: 310ms">
+          <svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></svg>
+          <div><b>Phone remote</b><span>Control it from bed</span></div>
+        </div>
+      </section>
+
+      <section class="steps">
+        <div class="step rise" style="--d: 380ms">
+          <span class="num">1</span>
+          <div><b>Download and open it</b><span>Squad-Desk-Setup.exe</span></div>
+        </div>
+        <div class="step rise" style="--d: 410ms">
+          <span class="num">2</span>
+          <div><b>Blue "Windows protected" box?</b><span>More info → Run anyway</span></div>
+        </div>
+        <div class="step rise" style="--d: 440ms">
+          <span class="num">3</span>
+          <div><b>Sign up with your email</b><span>Type the 6-digit code</span></div>
+        </div>
+      </section>
+      <p class="why rise" style="--d: 460ms">
+        Windows shows that box for apps without a paid signing certificate. Squad Desk is safe to run, and nobody can
+        control your PC unless you press Allow.
+      </p>
+    </main>
+
+    <footer class="foot">Made by Christian Joshua Alamares</footer>
+    <script src="./site.js"></script>
+  </body>
+</html>
