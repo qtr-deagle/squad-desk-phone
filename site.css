@@ -1,0 +1,98 @@
+/* Squad Desk landing page. Same look as the app: black, grays, and cyan as
+   the only color. Entrances fade in while rising slightly (no bounce). */
+:root {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --card-2: #1a1a1a;
+  --line: #262626;
+  --text: #f5f5f5;
+  --dim: #8a8a8a;
+  --accent: #22d3ee;
+  --accent-ink: #04212a;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column;
+  font: 15px/1.5 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text);
+  background: radial-gradient(ellipse 80% 50% at 70% 0%, #101a1c 0%, var(--bg) 60%);
+}
+a { color: inherit; text-decoration: none; }
+b { font-weight: 600; }
+.accent { color: var(--accent); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 420ms ease-out both; animation-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+main, .top, .foot { width: 100%; max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* ---------- top bar ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.logo { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 800; letter-spacing: 0.5px; }
+.top-link { color: var(--dim); font-weight: 600; font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; transition: color 150ms, border-color 150ms; }
+.top-link:hover { color: var(--text); border-color: #3a3a3a; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 44px; align-items: center; padding: 36px 0 40px; }
+.hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--dim); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+h1 { margin: 0; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.1; letter-spacing: -0.5px; font-weight: 750; }
+.lead { margin: 0; color: var(--dim); font-size: 16px; max-width: 460px; }
+.lead b { color: var(--text); }
+
+.actions { display: flex; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 20px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 15px; white-space: nowrap;
+  transition: background 150ms, border-color 150ms, filter 150ms;
+}
+.btn:hover { background: var(--card-2); border-color: #3a3a3a; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; padding: 0 24px; }
+.btn.primary:hover { filter: brightness(1.1); background: var(--accent); }
+.btn svg, .tile svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.meta, .phone-note { color: var(--dim); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: -6px; }
+.phone-note { display: none; }
+
+.shot { border-radius: 16px; padding: 8px; background: linear-gradient(180deg, #1c1c1c, #111); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(34, 211, 238, 0.06); min-width: 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* ---------- feature tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tile { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.tile svg { width: 20px; height: 20px; padding: 9px; box-sizing: content-box; border-radius: 10px; background: var(--card-2); color: var(--accent); }
+.tile div, .step div { display: flex; flex-direction: column; min-width: 0; }
+.tile b, .tile span, .step b, .step span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile span, .step span { color: var(--dim); font-size: 13px; }
+
+/* ---------- install steps ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.step { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; border: 1.5px dashed #2e2e2e; min-width: 0; }
+.num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; }
+.why { color: var(--dim); font-size: 13px; text-align: center; margin: 14px auto 0; max-width: 640px; }
+
+.foot { color: #5a5a5a; font-size: 13px; text-align: center; padding-top: 32px; padding-bottom: 28px; margin-top: auto; }
+
+/* ---------- phones and small screens ---------- */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 16px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles .tile:last-child { grid-column: 1 / -1; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  main, .top, .foot { padding-left: 16px; padding-right: 16px; }
+  .actions { width: 100%; flex-direction: column; }
+  .actions .btn { width: 100%; }
+  .tiles { grid-template-columns: 1fr; }
+}
+/* On a phone (site.js adds .on-phone): the phone remote is the main button. */
+.on-phone #actions { flex-direction: column-reverse; }
+.on-phone #remote { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.on-phone #download { background: var(--card); color: var(--text); border-color: var(--line); }
+.on-phone #meta { display: none; }
+.on-phone .phone-note { display: block; }
